@@ -69,3 +69,22 @@ MICROPHONE CHECK
 PHONES JOINING A LIVE CLASS
 - Students scan the QR code on the join screen with the phone camera.
 - Best: phones and your laptop on the same Wi-Fi. If a phone keeps saying "connecting", switch that phone to mobile data (or the other way round).
+
+SHORTER JOIN LINKS
+  iSLATE join links look like:  yourname.github.io/islate/?j=K7M2QP
+  Students can also open your address and type the code on the join screen
+  (the welcome screen has "I'm a student - join a class").
+
+  Even shorter, free:  rename your GitHub repository to  yourname.github.io
+    (Settings > General > Repository name). Your address becomes
+    https://yourname.github.io/  and links become  yourname.github.io/?j=K7M2QP
+
+  Your own short address (about $10-15 a year):
+    1. Buy a domain, e.g. islate.app or joinislate.com (Namecheap, Porkbun,
+       Cloudflare, etc.).
+    2. In your GitHub repository: Settings > Pages > Custom domain - type the
+       domain and Save. Tick "Enforce HTTPS" when it appears.
+    3. At the domain seller, add the DNS records GitHub shows you
+       (4 "A" records for the bare domain, or a "CNAME" to yourname.github.io).
+    4. Open iSLATE from the new address. Join links then look like
+       islate.app/?j=K7M2QP  automatically.
