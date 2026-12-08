@@ -31,8 +31,8 @@ Add it to Google Sites
 Notes
   - Your work is saved in the browser on each device. Use Save > Download session /
     Upload session to move work between devices or versions.
-  - Google Slides links only work in the version opened in Claude. Here, use
-    Google Slides > File > Download > Microsoft PowerPoint and open the file.
+  - From Google Slides, choose File > Download > Microsoft PowerPoint (or PDF)
+    and open that file in iSLATE.
   - Voice control needs an internet connection.
 
 
