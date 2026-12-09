@@ -1238,11 +1238,12 @@ body.audience #scrWin,body.audience #scrBig:not(.cls){display:none!important}
 .ztm[data-zp="tl"]{right:auto!important;left:18px}.ztm[data-zp="br"],.ztm[data-zp="bl"]{top:auto!important;bottom:0;transform:translateY(55%)!important}.ztm[data-zp="bl"]{right:auto!important;left:18px}
 /* Class deck removed: private messages stay in this small button instead */
 #bAud,#deckChip{display:none!important}
-#inFab{position:fixed;left:14px;bottom:84px;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel,#fff);color:var(--ink);box-shadow:0 8px 22px -8px rgba(15,25,50,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;opacity:.75;transition:opacity .2s,transform .2s}
+#inFab{position:fixed;left:78px;bottom:16px;touch-action:none;z-index:70;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel,#fff);color:var(--ink);box-shadow:0 8px 22px -8px rgba(15,25,50,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;opacity:.75;transition:opacity .2s,transform .2s}
 #inFab:hover{opacity:1;transform:scale(1.06)}#inFab[hidden]{display:none}
 #inFab b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:999px;background:#d93025;color:#fff;font:800 10.5px/18px Inter,system-ui,sans-serif;padding:0 4px;box-shadow:0 0 0 2px var(--panel,#fff)}
 #inFab.new{opacity:1;animation:pulse 1.6s infinite}
 body.student #inFab{display:none!important}
+body.present #inFab,body.bare #inFab{left:14px}
 .bkh{display:flex;align-items:center;justify-content:space-between}.bkh .bkall{color:#d93025;font-weight:700;font-size:12px}
 .bkrow .bkx{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:inherit;opacity:.5;cursor:pointer;font:700 12px Inter,system-ui,sans-serif;margin-left:2px}.bkrow .bkx:hover{opacity:1;background:#fce8e6;color:#d93025}
 #welcome .wfoot{display:block!important;bottom:16px!important;font:500 11px Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;color:rgba(255,255,255,.42)!important;text-transform:none!important}
@@ -4250,7 +4251,7 @@ async function netTest(){const O=$('#netRes');if(!O)return;const rows=[];const p
 document.addEventListener('click',e=>{if(e.target.id==='netTest')netTest()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#netBox'))netSave()});
 /* ---------- version + problem report ---------- */
-const APPVER='iSLATE 2026.12.09 · build 107';
+const APPVER='iSLATE 2026.12.09 · build 108';
 function problemReport(){const where=window.claude&&window.claude.use&&!window.OFFLINE?'inside Claude':location.protocol==='file:'?'offline file':'web version';
  return[APPVER+' — problem report',new Date().toString(),'Opened: '+where+' · '+location.origin,'Browser: '+navigator.userAgent,'Screen: '+innerWidth+'×'+innerHeight+' @'+devicePixelRatio,'Online: '+navigator.onLine,
   'Live class: '+(LIVE.on?'on, '+LIVE.st.size+' students'+(LIVE.relay&&LIVE.relay.ok?', relay ready':''):'off'),'Slides: '+S.sheets.length+' · current '+(S.cur+1),'Recent errors:',...(window.__errs.length?window.__errs:['(none)'])].join('\n')}
@@ -4386,14 +4387,14 @@ function sfx(kind){if(!sfxOn()||window.__STUDENT&&kind!=='msg')return;try{const 
 /* ================= PRIVATE STUDENT → TEACHER MESSAGES ================= */
 /* nothing a student writes is shown on the shared screen: only a count; the teacher opens the inbox when they choose (or reads it on their pen phone) */
 function ptoast(msg,generic){toast(document.body.classList.contains('present')||document.body.classList.contains('presenting')?generic:msg)}
-function inboxUI(){try{if(WK.open)wkSoon()}catch(e){}{let F=$('#inFab');const L0=LIVE.inbox||[],n0=L0.filter(m=>!m.read).length;if(!F&&(LIVE.on||L0.length)&&!document.body.classList.contains('student')){F=document.createElement('button');F.type='button';F.id='inFab';F.setAttribute('aria-label','Private messages from students');F.title='Private messages — only you see them. Click to read.';document.body.appendChild(F)}if(F){F.hidden=!(LIVE.on||L0.length);F.innerHTML=`<i class=ic-chat></i>${n0?`<b>${n0>9?'9+':n0}</b>`:''}`;F.classList.toggle('new',!!n0)}}const L=LIVE.inbox||[],n=L.filter(m=>!m.read).length,C=$('#inChip');if(C){C.hidden=!L.length;C.innerHTML=`<i class=ic-chat></i>${n?' '+n:''}`;C.classList.toggle('new',!!n);if(n){C.classList.remove('pop');void C.offsetWidth;C.classList.add('pop')}}
+function inboxUI(){try{if(WK.open)wkSoon()}catch(e){}{let F=$('#inFab');const L0=LIVE.inbox||[],n0=L0.filter(m=>!m.read).length;if(!F&&(LIVE.on||L0.length)&&!document.body.classList.contains('student')){F=document.createElement('button');F.type='button';F.id='inFab';F.setAttribute('aria-label','Private messages from students');F.title='Private messages — only you see them. Click to read · drag to move.';document.body.appendChild(F)}if(F){F.hidden=!(LIVE.on||L0.length);F.innerHTML=`<i class=ic-chat></i>${n0?`<b>${n0>9?'9+':n0}</b>`:''}`;F.classList.toggle('new',!!n0)}}const L=LIVE.inbox||[],n=L.filter(m=>!m.read).length,C=$('#inChip');if(C){C.hidden=!L.length;C.innerHTML=`<i class=ic-chat></i>${n?' '+n:''}`;C.classList.toggle('new',!!n);if(n){C.classList.remove('pop');void C.offsetWidth;C.classList.add('pop')}}
  for(const x of LIVE.st.values())if(x.pen&&x.status==='in')sendTo(x,{t:'inbox',items:L.slice(0,30).map(m=>({name:m.name,text:m.text,t:m.t,read:m.read}))})}
 function openInbox(A){const L=LIVE.inbox||[];/* links in messages open in a new tab */const P=coPop(A,`<h4><i class=ic-chat></i> Messages from students</h4><div class="inl">${L.length?L.map(m=>`<div class="inm${m.read?'':' new'}"><div><b>${esc(m.name)}</b> <small>${fmtAgo(m.t)}</small><div>${linkify(esc(m.text))}</div></div><button type="button" class="cbtn" data-inr="${esc(m.name)}">Reply</button></div>`).join(''):'<p style="opacity:.7">No messages yet.</p>'}</div>${L.length?'<div class="row"><button type="button" class="cbtn" id="inClr" style="flex:1">Clear all</button></div>':''}<p style="margin:6px 0 0;opacity:.65;font-size:12px">Only you see these. Tip: connect a phone or tablet with Teach → Remote device to read them there, away from the projector.</p>`);
- {const r=A.getBoundingClientRect();P.style.left=Math.max(8,Math.min(innerWidth-330,r.left-(A.id==='inFab'?0:120)))+'px';if(A.id==='inFab'){P.style.top='auto';P.style.bottom=Math.round(innerHeight-r.top+8)+'px'}}L.forEach(m=>m.read=true);inboxUI();clearTimeout(openInbox.t);openInbox.t=setTimeout(()=>{if(P.isConnected)P.remove()},30000);
+ {const r=A.getBoundingClientRect();P.style.left=Math.max(8,Math.min(innerWidth-330,r.left-(A.id==='inFab'?0:120)))+'px';if(A.id==='inFab'){if(r.top<innerHeight/2){P.style.bottom='auto';P.style.top=Math.round(r.bottom+8)+'px'}else{P.style.top='auto';P.style.bottom=Math.round(innerHeight-r.top+8)+'px'}}}L.forEach(m=>m.read=true);inboxUI();clearTimeout(openInbox.t);openInbox.t=setTimeout(()=>{if(P.isConnected)P.remove()},30000);
  P.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.inr){P.remove();coStuPop(A,b.dataset.inr)}if(b.id==='inClr'){LIVE.inbox=[];inboxUI();P.remove()}})}
 $('#inChip').addEventListener('click',e=>{e.stopPropagation();openInbox($('#inChip'))});
 window.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('#inFab');if(!f)return;const P=$('#cpop');f.dataset.was=P&&P.dataset.from==='fab'?'1':''},true);
-document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#inFab');if(!f)return;e.stopPropagation();const P=$('#cpop');if(f.dataset.was==='1'){f.dataset.was='';if(P)P.remove();return}openInbox(f);const Q=$('#cpop');if(Q)Q.dataset.from='fab'},true);
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('#inFab');if(!f)return;e.stopPropagation();if(f.dataset.dragged==='1'){f.dataset.dragged='';return}const P=$('#cpop');if(f.dataset.was==='1'){f.dataset.was='';if(P)P.remove();return}openInbox(f);const Q=$('#cpop');if(Q)Q.dataset.from='fab'},true);
 function fmtAgo(t){const s=Math.round((Date.now()-t)/1000);return s<60?'just now':s<3600?Math.round(s/60)+' min ago':fmtDT(t)}
 /* student: ask the teacher privately */
 const ASKQ=['I need help','I have a question','I’m finished','I can’t hear','I can’t see the board','May I go to the restroom?'];
@@ -4637,6 +4638,16 @@ async function stuBoardSnap(){try{const W=1600,H=900,c=document.createElement('c
  const svg=$('#ink').cloneNode(true);svg.querySelectorAll('#selg>*,#live>*,#rlive>*').forEach(e=>e.remove());svg.setAttribute('width',W);svg.setAttribute('height',H);
  await draw('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)));
  const url=c.toDataURL('image/jpeg',.78);return await imgShrink(url,1200,.74)}catch(e){return null}}
+/* the private-messages button: sits at the bottom, can be dragged anywhere, and stays where it was put */
+function inFabPlace(){const F=document.getElementById('inFab');if(!F)return;const P=store.get('islate-infab-pos');if(!P){F.style.top='';F.style.bottom='';const d=document.getElementById('demoChip');F.style.left=d&&d.offsetParent?Math.round(d.getBoundingClientRect().right+10)+'px':'';return}
+ const x=Math.max(6,Math.min(innerWidth-50,P.x*innerWidth)),y=Math.max(6,Math.min(innerHeight-50,P.y*innerHeight));F.style.left=x+'px';F.style.top=y+'px';F.style.bottom='auto'}
+new MutationObserver(()=>{const F=document.getElementById('inFab');if(F&&!F._placed){F._placed=1;inFabPlace()}}).observe(document.body,{childList:true});
+addEventListener('resize',inFabPlace);
+document.addEventListener('pointerdown',e=>{const F=e.target.closest&&e.target.closest('#inFab');if(!F||e.button>0)return;const r=F.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let moved=false;
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;if(!moved){moved=true;const P=document.getElementById('cpop');P&&P.remove()}
+  F.style.left=Math.max(6,Math.min(innerWidth-r.width-6,r.left+dx))+'px';F.style.top=Math.max(6,Math.min(innerHeight-r.height-6,r.top+dy))+'px';F.style.bottom='auto'};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(moved){F.dataset.dragged='1';const b=F.getBoundingClientRect();store.set('islate-infab-pos',{x:b.left/innerWidth,y:b.top/innerHeight});setTimeout(()=>{F.dataset.dragged=''},400)}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
 /* required questions: what a student still has to answer on a slide before moving on */
 function reqLeft(s1){if(!s1||!isStu())return[];const W=STU.wk&&STU.wk[s1.id],A=(W&&W.ans)||{},has=id=>A[id]!=null&&A[id]!=='';const out=[];
  wkQs(s1).forEach((q,i)=>{if(q.req&&!has(q.id))out.push({k:'q',n:i+1,q})});
